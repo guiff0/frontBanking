@@ -1,0 +1,45 @@
+banking-app-angular20/
+├── src/
+│   ├── app/
+│   │   ├── core/
+│   │   │   ├── interceptors/
+│   │   │   │   ├── auth.interceptor.ts
+│   │   │   │   └── error.interceptor.ts
+│   │   │   ├── guards/
+│   │   │   │   └── auth.guard.ts
+│   │   │   └── services/
+│   │   │       ├── api.service.ts
+│   │   │       ├── auth.service.ts
+│   │   │       ├── transaction.service.ts
+│   │   │       └── beneficiary.service.ts
+│   │   ├── models/
+│   │   │   ├── account.model.ts
+│   │   │   ├── transaction.model.ts
+│   │   │   └── beneficiary.model.ts
+│   │   ├── components/
+│   │   │   ├── login/
+│   │   │   │   ├── login.component.ts
+│   │   │   │   ├── login.component.html
+│   │   │   │   └── login.component.scss
+│   │   │   ├── dashboard/
+│   │   │   │   ├── dashboard.component.ts
+│   │   │   │   ├── dashboard.component.html
+│   │   │   │   └── dashboard.component.scss
+│   │   │   └── navbar/
+│   │   │       ├── navbar.component.ts
+│   │   │       ├── navbar.component.html
+│   │   │       └── navbar.component.scss
+│   │   ├── app.component.ts
+│   │   ├── app.component.html
+│   │   ├── app.component.scss
+│   │   ├── app.config.ts
+│   │   └── app.routes.ts
+│   ├── index.html
+│   ├── main.ts
+│   └── styles.scss
+├── angular.json
+├── package.json
+├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.spec.json
+└── karma.conf.js

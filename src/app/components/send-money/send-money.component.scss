@@ -1,0 +1,328 @@
+.send-money-container {
+  padding: 2rem;
+  min-height: calc(100vh - 60px);
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  animation: fadeIn 0.5s ease;
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+.card {
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  animation: slideUp 0.5s ease;
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 1.5rem;
+    
+    h4 {
+      margin: 0;
+      font-weight: 600;
+      
+      i {
+        margin-right: 10px;
+      }
+    }
+  }
+  
+  .card-body {
+    padding: 2rem;
+    background-color: white;
+  }
+}
+
+// Step Indicator
+.step-indicator {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+  
+  .step-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    color: #666;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+  }
+  
+  .active {
+    .step-circle {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    div:last-child {
+      color: #667eea;
+      font-weight: 600;
+    }
+  }
+  
+  div:last-child {
+    font-size: 0.8rem;
+    color: #6c757d;
+    transition: all 0.3s ease;
+  }
+}
+
+// Form Styles
+.form-label {
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 8px;
+}
+
+.form-control {
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  padding: 12px 15px;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  
+  &:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  
+  &.form-control-lg {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 80px;
+}
+
+// Confirmation Box
+.confirmation-box {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 15px;
+  padding: 1.5rem !important;
+  margin-bottom: 1.5rem;
+  
+  h6 {
+    font-weight: 700;
+    color: #495057;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #dee2e6;
+  }
+  
+  p {
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    
+    strong {
+      color: #667eea;
+    }
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Button Styles
+.btn {
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  &.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    flex: 1;
+    
+    &:hover {
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    }
+  }
+  
+  &.btn-secondary {
+    background-color: #6c757d;
+    border: none;
+    
+    &:hover {
+      background-color: #5a6268;
+    }
+  }
+  
+  &.btn-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+    flex: 1;
+    
+    &:hover {
+      background: linear-gradient(135deg, #20c997 0%, #28a745 100%);
+    }
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    transform: none;
+  }
+}
+
+.d-flex {
+  gap: 15px;
+}
+
+// Select Dropdown
+.form-select {
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  padding: 12px 15px;
+  cursor: pointer;
+  
+  &:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .send-money-container {
+    padding: 1rem;
+  }
+  
+  .card-body {
+    padding: 1.5rem !important;
+  }
+  
+  .step-circle {
+    width: 35px !important;
+    height: 35px !important;
+    font-size: 0.9rem !important;
+  }
+  
+  .confirmation-box {
+    padding: 1rem !important;
+    
+    p {
+      flex-direction: column;
+      
+      strong {
+        margin-bottom: 5px;
+      }
+    }
+  }
+  
+  .btn {
+    padding: 10px 20px;
+  }
+  
+  .d-flex {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+// Dark Mode
+:host-context(body.dark-mode) {
+  .send-money-container {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  }
+  
+  .card {
+    background-color: #2d2d2d;
+    
+    .card-body {
+      background-color: #2d2d2d;
+    }
+  }
+  
+  .form-label {
+    color: #e0e0e0;
+  }
+  
+  .form-control,
+  .form-select {
+    background-color: #404040;
+    border-color: #505050;
+    color: #f8f9fa;
+    
+    &:focus {
+      background-color: #404040;
+    }
+  }
+  
+  .confirmation-box {
+    background: linear-gradient(135deg, #252525 0%, #1a1a1a 100%);
+    
+    h6 {
+      color: #e0e0e0;
+      border-bottom-color: #404040;
+    }
+    
+    p {
+      color: #adb5bd;
+      
+      strong {
+        color: #667eea;
+      }
+    }
+  }
+  
+  .step-indicator {
+    border-bottom-color: #404040;
+    
+    .step-circle {
+      background-color: #404040;
+      color: #adb5bd;
+    }
+    
+    .active .step-circle {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    div:last-child {
+      color: #adb5bd;
+    }
+    
+    .active div:last-child {
+      color: #667eea;
+    }
+  }
+}

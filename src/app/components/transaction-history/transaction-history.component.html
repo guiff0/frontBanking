@@ -1,0 +1,191 @@
+<div class="transaction-history-container">
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Transaction History</h2>
+    <button class="btn btn-outline-primary" (click)="exportToCSV()">
+      <i class="bi bi-download"></i> Export CSV
+    </button>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div class="card summary-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="text-muted mb-1">Total Sent</h6>
+              <h3 class="mb-0 text-danger">{{ totalSent() | currency:'INR' }}</h3>
+            </div>
+            <div class="summary-icon bg-danger-light"><i class="bi bi-arrow-up-circle"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card summary-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="text-muted mb-1">Total Received</h6>
+              <h3 class="mb-0 text-success">{{ totalReceived() | currency:'INR' }}</h3>
+            </div>
+            <div class="summary-icon bg-success-light"><i class="bi bi-arrow-down-circle"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card summary-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="text-muted mb-1">Total Transactions</h6>
+              <h3 class="mb-0">{{ filteredTransactions().length }}</h3>
+            </div>
+            <div class="summary-icon bg-info-light"><i class="bi bi-credit-card"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="card mb-4">
+    <div class="card-header"><h5 class="mb-0">Transaction Trends (Last 30 Days)</h5></div>
+    <div class="card-body">
+      <div style="height: 350px;">
+        <canvas baseChart [data]="chartData()" [options]="chartOptions" [type]="chartType"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="card mb-4">
+    <div class="card-header"><h5 class="mb-0">Filter Transactions</h5></div>
+    <div class="card-body">
+      <form [formGroup]="filterForm">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <input type="text" class="form-control" formControlName="searchTerm" placeholder="Search by ID, description...">
+          </div>
+          <div class="col-md-2 mb-3">
+            <select class="form-select" formControlName="status">
+              <option value="all">All Status</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="PENDING">Pending</option>
+              <option value="FAILED">Failed</option>
+            </select>
+          </div>
+          <div class="col-md-2 mb-3">
+            <select class="form-select" formControlName="type">
+              <option value="all">All</option>
+              <option value="sent">Sent</option>
+              <option value="received">Received</option>
+            </select>
+          </div>
+          <div class="col-md-2 mb-3">
+            <select class="form-select" formControlName="sortBy">
+              <option value="dateDesc">Newest First</option>
+              <option value="dateAsc">Oldest First</option>
+              <option value="amountDesc">Highest Amount</option>
+              <option value="amountAsc">Lowest Amount</option>
+            </select>
+          </div>
+          <div class="col-md-2 mb-3">
+            <button type="button" class="btn btn-outline-secondary w-100" (click)="resetFilters()">
+              <i class="bi bi-arrow-counterclockwise"></i> Reset
+            </button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-3 mb-3">
+            <input type="number" class="form-control" formControlName="minAmount" placeholder="Min Amount">
+          </div>
+          <div class="col-md-3 mb-3">
+            <input type="number" class="form-control" formControlName="maxAmount" placeholder="Max Amount">
+          </div>
+          <div class="col-md-3 mb-3">
+            <select class="form-select" [(ngModel)]="selectedRange" [ngModelOptions]="{standalone: true}" (change)="onDateRangeChange()">
+              <option value="last7days">Last 7 Days</option>
+              <option value="last30days">Last 30 Days</option>
+              <option value="last3months">Last 3 Months</option>
+              <option value="lastyear">Last Year</option>
+              <option value="custom">Custom Range</option>
+            </select>
+          </div>
+        </div>
+        @if (showCustomDateRange()) {
+          <div class="row">
+            <div class="col-md-3 mb-3">
+              <input type="date" class="form-control" formControlName="fromDate">
+            </div>
+            <div class="col-md-3 mb-3">
+              <input type="date" class="form-control" formControlName="toDate">
+            </div>
+            <div class="col-md-2 mb-3">
+              <button class="btn btn-primary" (click)="applyCustomDateRange()">Apply</button>
+            </div>
+          </div>
+        }
+      </form>
+    </div>
+  </div>
+
+  <!-- Transactions Table -->
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Transactions</h5>
+      <select class="form-select w-auto" [(ngModel)]="pageSize" (change)="onPageSizeChange(pageSize())">
+        @for (size of pageSizeOptions; track size) {
+          <option [value]="size">{{ size }} per page</option>
+        }
+      </select>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr><th>ID</th><th>Date</th><th>Type</th><th>Description</th><th>Amount</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          @for (transaction of getPaginatedTransactions(); track transaction.transactionId) {
+            <tr>
+              <td>#{{ transaction.transactionId }}</td>
+              <td>{{ transaction.dateCreated | date:'medium' }}</td>
+              <td>
+                <span class="badge" [class.bg-danger]="getTransactionType(transaction) === 'sent'"
+                                    [class.bg-success]="getTransactionType(transaction) === 'received'">
+                  {{ getTransactionType(transaction) === 'sent' ? 'Sent' : 'Received' }}
+                </span>
+               </td>
+              <td>{{ transaction.description || '-' }}</td>
+              <td [class.text-danger]="getTransactionType(transaction) === 'sent'"
+                  [class.text-success]="getTransactionType(transaction) === 'received'"
+                  class="fw-bold">
+                {{ getTransactionType(transaction) === 'sent' ? '-' : '+' }}{{ transaction.transferAmount | currency:'INR' }}
+               </td>
+              <td><span class="badge" [class]="getStatusBadgeClass(transaction.status)">{{ transaction.status }}</span></td>
+             </tr>
+          }
+          @empty {
+            <tr><td colspan="6" class="text-center py-5">No transactions found</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (filteredTransactions().length > 0) {
+      <div class="card-footer">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="text-muted">Showing {{ (currentPage()-1)*pageSize()+1 }} to {{ Math.min(currentPage()*pageSize(), filteredTransactions().length) }} of {{ filteredTransactions().length }} entries</span>
+          <nav><ul class="pagination mb-0">
+            <li class="page-item" [class.disabled]="currentPage() === 1"><a class="page-link" (click)="onPageChange(currentPage()-1)">Previous</a></li>
+            @for (page of getPages(); track page) {
+              <li class="page-item" [class.active]="page === currentPage()"><a class="page-link" (click)="onPageChange(page)">{{ page }}</a></li>
+            }
+            <li class="page-item" [class.disabled]="currentPage() === totalPages"><a class="page-link" (click)="onPageChange(currentPage()+1)">Next</a></li>
+          </ul></nav>
+        </div>
+      </div>
+    }
+  </div>
+</div>

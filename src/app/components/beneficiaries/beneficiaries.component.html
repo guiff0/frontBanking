@@ -1,0 +1,62 @@
+<div class="beneficiaries-container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Beneficiaries</h2>
+    <button class="btn btn-primary" (click)="showAddForm.set(!showAddForm())">
+      <i class="bi bi-plus-circle"></i> Add Beneficiary
+    </button>
+  </div>
+
+  @if (showAddForm()) {
+    <div class="card mb-4">
+      <div class="card-header"><h5 class="mb-0">Add New Beneficiary</h5></div>
+      <div class="card-body">
+        <form [formGroup]="addForm" (ngSubmit)="addBeneficiary()">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Beneficiary Account ID *</label>
+              <input type="number" class="form-control" formControlName="beneficiaryAccountId" placeholder="Enter account number">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nickname (Optional)</label>
+              <input type="text" class="form-control" formControlName="nickname" placeholder="Give a nickname">
+            </div>
+          </div>
+          <div class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" formControlName="isFavorite">
+            <label class="form-check-label">Mark as Favorite</label>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary" [disabled]="loading()">Add Beneficiary</button>
+            <button type="button" class="btn btn-secondary" (click)="showAddForm.set(false)">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <div class="row">
+    @for (beneficiary of beneficiaries(); track beneficiary.id) {
+      <div class="col-md-4 mb-3">
+        <div class="card beneficiary-card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h5 class="card-title">
+                  {{ beneficiary.nickname || 'Beneficiary' }}
+                  @if (beneficiary.isFavorite) { <span class="badge bg-warning text-dark">★ Favorite</span> }
+                </h5>
+                <p class="card-text text-muted">Account: {{ beneficiary.beneficiaryAccountId }}</p>
+                <small class="text-muted">Added: {{ beneficiary.dateCreated | date:'mediumDate' }}</small>
+              </div>
+              <button class="btn btn-sm btn-danger" (click)="deleteBeneficiary(beneficiary.id)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="col-12"><div class="alert alert-info text-center">No beneficiaries added yet.</div></div>
+    }
+  </div>
+</div>

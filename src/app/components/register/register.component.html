@@ -1,0 +1,34 @@
+<div class="register-container"><div class="row justify-content-center"><div class="col-md-8 col-lg-6"><div class="card shadow">
+  <div class="card-header bg-primary text-white text-center"><h2>Create Account</h2></div>
+  <div class="card-body p-4">
+    <div class="step-indicator mb-4"><div class="row">
+      <div class="col-4 text-center" [class.active]="currentStep() >= 1"><div class="step-circle">1</div><div>Personal</div></div>
+      <div class="col-4 text-center" [class.active]="currentStep() >= 2"><div class="step-circle">2</div><div>Security</div></div>
+      <div class="col-4 text-center" [class.active]="currentStep() >= 3"><div class="step-circle">3</div><div>Confirm</div></div>
+    </div></div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      @if (currentStep() === 1) {
+        <div><div class="mb-3"><label>Full Name</label><input type="text" class="form-control" formControlName="fullName"></div>
+        <div class="mb-3"><label>Email</label><input type="email" class="form-control" formControlName="email"></div>
+        <div class="mb-3"><label>Phone</label><input type="tel" class="form-control" formControlName="phoneNumber"></div>
+        <button type="button" class="btn btn-primary w-100" (click)="nextStep()">Continue</button></div>
+      }
+
+      @if (currentStep() === 2) {
+        <div><div class="mb-3"><label>Password</label><input [type]="showPassword() ? 'text' : 'password'" class="form-control" formControlName="password"></div>
+        <div class="progress mb-2" style="height:5px"><div class="progress-bar" [class.bg-success]="getStrengthColor()==='success'" [class.bg-warning]="getStrengthColor()==='warning'" [class.bg-danger]="getStrengthColor()==='danger'" [style.width.%]="getStrengthPercent()"></div></div>
+        <div class="mb-3"><label>Confirm Password</label><input [type]="showConfirmPassword() ? 'text' : 'password'" class="form-control" formControlName="confirmPassword"></div>
+        @if (registerForm.errors?.['mismatch']) { <div class="text-danger mb-2">Passwords do not match</div> }
+        <div class="d-flex gap-2"><button type="button" class="btn btn-secondary" (click)="previousStep()">Back</button><button type="button" class="btn btn-primary" (click)="nextStep()">Continue</button></div></div>
+      }
+
+      @if (currentStep() === 3) {
+        <div><div class="alert alert-info">Review your information</div>
+        <div class="form-check mb-2"><input type="checkbox" class="form-check-input" formControlName="acceptTerms"><label>I accept Terms & Conditions</label></div>
+        <div class="form-check mb-3"><input type="checkbox" class="form-check-input" formControlName="acceptPrivacyPolicy"><label>I accept Privacy Policy</label></div>
+        <div class="d-flex gap-2"><button type="button" class="btn btn-secondary" (click)="previousStep()">Back</button><button type="submit" class="btn btn-success" [disabled]="loading()">Create Account</button></div></div>
+      }
+    </form>
+  </div>
+</div></div></div>

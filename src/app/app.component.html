@@ -1,0 +1,30 @@
+<div class="app-container">
+  @if (isAuthenticated()) {
+    <app-navbar />
+  }
+  
+  <main class="main-content" [class.with-navbar]="isAuthenticated()">
+    <div class="container-fluid">
+      <router-outlet />
+    </div>
+  </main>
+  
+  @if (isAuthenticated()) {
+    <footer class="app-footer">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-6">
+            <p class="mb-0">&copy; {{ currentYear }} Core Banking Application. All rights reserved.</p>
+          </div>
+          <div class="col-md-6 text-end">
+            <ul class="footer-links">
+              <li><a href="#">Terms</a></li>
+              <li><a href="#">Privacy</a></li>
+              <li><a href="#">Support</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  }
+</div>

@@ -1,0 +1,438 @@
+.transaction-history-container {
+  padding: 20px;
+  animation: fadeIn 0.5s ease;
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+// Header
+.d-flex {
+  margin-bottom: 1.5rem;
+  
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0;
+    
+    i {
+      margin-right: 10px;
+      color: #007bff;
+    }
+  }
+  
+  .btn-outline-primary {
+    border-radius: 10px;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    }
+    
+    i {
+      margin-right: 8px;
+    }
+  }
+}
+
+// Summary Cards
+.summary-card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  .card-body {
+    padding: 20px;
+  }
+  
+  h6 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  
+  h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  
+  .summary-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    
+    i {
+      font-size: 1.75rem;
+    }
+  }
+}
+
+.bg-danger-light {
+  background: linear-gradient(135deg, #ffe5e5 0%, #ffcccc 100%);
+  color: #dc3545;
+}
+
+.bg-success-light {
+  background: linear-gradient(135deg, #e5f5e5 0%, #ccffcc 100%);
+  color: #28a745;
+}
+
+.bg-info-light {
+  background: linear-gradient(135deg, #e5f3ff 0%, #cce5ff 100%);
+  color: #17a2b8;
+}
+
+// Chart Card
+.card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+  overflow: hidden;
+  
+  .card-header {
+    background-color: transparent;
+    border-bottom: 1px solid #e9ecef;
+    padding: 15px 20px;
+    
+    h5 {
+      margin: 0;
+      font-weight: 600;
+      color: #495057;
+    }
+  }
+  
+  .card-body {
+    padding: 20px;
+  }
+}
+
+// Filter Form
+.form-label {
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-bottom: 5px;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  padding: 10px 15px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  
+  &:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+}
+
+// Table Styles
+.table {
+  margin-bottom: 0;
+  
+  thead th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #e9ecef;
+    color: #495057;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 12px 15px;
+    white-space: nowrap;
+  }
+  
+  tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.9rem;
+  }
+  
+  tbody tr {
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background-color: rgba(102, 126, 234, 0.05);
+      transform: scale(1.01);
+    }
+  }
+}
+
+.transaction-id {
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.transaction-date {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+// Badge Styles
+.badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  
+  i {
+    margin-right: 3px;
+  }
+}
+
+.bg-success {
+  background-color: #28a745 !important;
+}
+
+.bg-danger {
+  background-color: #dc3545 !important;
+}
+
+.bg-warning {
+  background-color: #ffc107 !important;
+  color: #212529;
+}
+
+.bg-info {
+  background-color: #17a2b8 !important;
+}
+
+.bg-dark {
+  background-color: #343a40 !important;
+}
+
+// Pagination
+.card-footer {
+  background-color: transparent;
+  border-top: 1px solid #e9ecef;
+  padding: 15px 20px;
+  
+  .pagination {
+    margin: 0;
+    
+    .page-link {
+      cursor: pointer;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      border-radius: 8px;
+      margin: 0 2px;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        background-color: #667eea;
+        color: white;
+        transform: translateY(-2px);
+      }
+    }
+    
+    .page-item.active .page-link {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-color: transparent;
+    }
+    
+    .page-item.disabled .page-link {
+      cursor: not-allowed;
+      opacity: 0.5;
+      
+      &:hover {
+        transform: none;
+        background-color: transparent;
+        color: #007bff;
+      }
+    }
+  }
+}
+
+// Loading Overlay
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  border-radius: 15px;
+  
+  .spinner-border {
+    width: 50px;
+    height: 50px;
+    border-width: 3px;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .transaction-history-container {
+    padding: 15px;
+  }
+  
+  .summary-card {
+    margin-bottom: 15px;
+    
+    h3 {
+      font-size: 1.25rem;
+    }
+  }
+  
+  .table {
+    font-size: 0.8rem;
+    
+    thead th,
+    tbody td {
+      padding: 8px 10px;
+    }
+  }
+  
+  .transaction-date {
+    font-size: 0.7rem;
+  }
+  
+  .badge {
+    font-size: 0.6rem;
+    padding: 3px 8px;
+  }
+  
+  .pagination .page-link {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+  
+  .form-control,
+  .form-select {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+  }
+}
+
+// Dark Mode
+:host-context(body.dark-mode) {
+  .transaction-history-container h2 {
+    color: #f8f9fa;
+  }
+  
+  .card {
+    background-color: #2d2d2d;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    
+    .card-header {
+      border-bottom-color: #404040;
+      
+      h5 {
+        color: #e0e0e0;
+      }
+    }
+  }
+  
+  .summary-card {
+    background-color: #2d2d2d;
+    
+    h6 {
+      color: #adb5bd;
+    }
+    
+    h3 {
+      color: #f8f9fa;
+    }
+  }
+  
+  .table {
+    color: #f8f9fa;
+    
+    thead th {
+      background-color: #252525;
+      border-bottom-color: #404040;
+      color: #e0e0e0;
+    }
+    
+    tbody td {
+      border-bottom-color: #404040;
+    }
+    
+    tbody tr:hover {
+      background-color: rgba(102, 126, 234, 0.1);
+    }
+  }
+  
+  .transaction-id {
+    color: #adb5bd;
+  }
+  
+  .form-label {
+    color: #adb5bd;
+  }
+  
+  .form-control,
+  .form-select {
+    background-color: #404040;
+    border-color: #505050;
+    color: #f8f9fa;
+    
+    &:focus {
+      background-color: #404040;
+    }
+  }
+  
+  .loading-overlay {
+    background-color: rgba(45, 45, 45, 0.9);
+  }
+  
+  .card-footer {
+    border-top-color: #404040;
+  }
+}
+
+// Print Styles
+@media print {
+  .btn-outline-primary,
+  .btn-group,
+  .pagination,
+  .card-header .btn {
+    display: none !important;
+  }
+  
+  .summary-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  
+  .table {
+    font-size: 10pt;
+  }
+  
+  .badge {
+    border: 1px solid #ddd;
+    background-color: transparent !important;
+    color: #000 !important;
+  }
+}

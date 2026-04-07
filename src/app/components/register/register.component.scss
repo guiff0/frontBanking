@@ -1,0 +1,307 @@
+.register-container {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  animation: fadeIn 0.5s ease;
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+.card {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.5s ease;
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 2rem;
+    
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    
+    p {
+      margin: 0;
+      opacity: 0.9;
+    }
+  }
+  
+  .card-body {
+    padding: 2rem;
+    background-color: white;
+  }
+}
+
+// Step Indicator
+.step-indicator {
+  margin-bottom: 2rem;
+  
+  .step-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    color: #666;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+  }
+  
+  .active {
+    .step-circle {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .step-label {
+      color: #667eea;
+      font-weight: 600;
+    }
+  }
+  
+  .completed .step-circle {
+    background-color: #28a745;
+    color: white;
+  }
+  
+  .step-label {
+    font-size: 0.75rem;
+    color: #6c757d;
+    transition: all 0.3s ease;
+  }
+}
+
+// Form Styles
+.form-label {
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 8px;
+}
+
+.form-control {
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  padding: 12px 15px;
+  transition: all 0.3s ease;
+  
+  &:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  
+  &.ng-invalid.ng-touched {
+    border-color: #dc3545;
+  }
+}
+
+// Password Strength Meter
+.progress {
+  height: 6px;
+  border-radius: 3px;
+  background-color: #e0e0e0;
+  overflow: hidden;
+  
+  .progress-bar {
+    transition: width 0.3s ease, background-color 0.3s ease;
+    
+    &.bg-success {
+      background-color: #28a745 !important;
+    }
+    
+    &.bg-info {
+      background-color: #17a2b8 !important;
+    }
+    
+    &.bg-warning {
+      background-color: #ffc107 !important;
+    }
+    
+    &.bg-danger {
+      background-color: #dc3545 !important;
+    }
+  }
+}
+
+// Checkbox Styles
+.form-check {
+  margin-bottom: 12px;
+  
+  .form-check-input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    margin-top: 2px;
+    
+    &:checked {
+      background-color: #667eea;
+      border-color: #667eea;
+    }
+  }
+  
+  .form-check-label {
+    cursor: pointer;
+    margin-left: 8px;
+    
+    a {
+      color: #667eea;
+      text-decoration: none;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Alert Styles
+.alert-info {
+  background-color: #e7f3ff;
+  border: none;
+  border-radius: 10px;
+  color: #004085;
+  padding: 15px;
+  margin-bottom: 20px;
+  
+  i {
+    margin-right: 8px;
+  }
+}
+
+// Button Styles
+.btn {
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  &.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    
+    &:hover {
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    }
+  }
+  
+  &.btn-secondary {
+    background-color: #6c757d;
+    border: none;
+  }
+  
+  &.btn-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .register-container {
+    padding: 1rem;
+  }
+  
+  .card {
+    .card-header {
+      padding: 1.5rem;
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+    }
+    
+    .card-body {
+      padding: 1.5rem;
+    }
+  }
+  
+  .step-circle {
+    width: 35px !important;
+    height: 35px !important;
+    font-size: 1rem !important;
+  }
+  
+  .step-label {
+    font-size: 0.65rem !important;
+  }
+  
+  .btn {
+    padding: 10px 20px;
+  }
+}
+
+// Dark Mode
+:host-context(body.dark-mode) {
+  .card {
+    background-color: #2d2d2d;
+    
+    .card-body {
+      background-color: #2d2d2d;
+    }
+  }
+  
+  .form-label {
+    color: #e0e0e0;
+  }
+  
+  .form-control {
+    background-color: #404040;
+    border-color: #505050;
+    color: #f8f9fa;
+    
+    &:focus {
+      background-color: #404040;
+    }
+  }
+  
+  .step-circle {
+    background-color: #404040;
+    color: #adb5bd;
+  }
+  
+  .step-label {
+    color: #adb5bd;
+  }
+  
+  .alert-info {
+    background-color: #0c5460;
+    color: #d1ecf1;
+  }
+}
